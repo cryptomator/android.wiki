@@ -34,7 +34,7 @@ If API keys are required to access the cloud create a new entry in [build.gradle
 
 Increase the database version in [build.gradle](https://github.com/cryptomator/android/blob/24651e90953f0966f2d4c3cbf134955bda0313bb/data/build.gradle#L77)
 
-Write the update script in `data/src/main/java/org/cryptomator/data/db/` which should contains something like this:
+Write the update script in [data/src/main/java/org/cryptomator/data/db/](https://github.com/cryptomator/android/tree/develop/data/src/main/java/org/cryptomator/data/db) which should contains something like this:
 
 ```kotlin
 Sql.insertInto("CLOUD_ENTITY") //
