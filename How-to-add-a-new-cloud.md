@@ -57,6 +57,6 @@ Please make sure to encrypt the password or better the oauth token before storin
 
 Create icons of the cloud in the scheme `cloud_type_yourcloud.png` and `cloud_type_yourcloud_large.png` in [presentation/src/main/res/drawable-*](https://github.com/cryptomator/android/tree/develop/presentation/src/main/res).
 
-Add the name of the Cloud to the default [strings.xml](https://github.com/cryptomator/android/blob/24651e90953f0966f2d4c3cbf134955bda0313bb/presentation/src/main/res/values/strings.xml#L37-L43).
+Add the name of the cloud to the default [strings.xml](https://github.com/cryptomator/android/blob/24651e90953f0966f2d4c3cbf134955bda0313bb/presentation/src/main/res/values/strings.xml#L37-L43).
 
 Extend the enum [CloudTypeModel](https://github.com/cryptomator/android/blob/develop/presentation/src/main/java/org/cryptomator/presentation/model/CloudTypeModel.kt) with the new Cloud together with the created icons and string.
