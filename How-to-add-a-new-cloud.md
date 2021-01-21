@@ -28,6 +28,8 @@ Add the implemented `CloudContentRepositoryFactory` to the injected factories in
 
 Extended the [CloudType](https://github.com/cryptomator/android/blob/develop/domain/src/main/java/org/cryptomator/domain/CloudType.java) enum.
 
+If API keys are required to access the cloud create a new entry in [build.gradle](https://github.com/cryptomator/android/blob/24651e90953f0966f2d4c3cbf134955bda0313bb/data/build.gradle#L34-L42) and access it using `BuildConfig.VARIABLE_NAME`.
+
 # Database
 
 Increase the database version in [build.gradle](https://github.com/cryptomator/android/blob/24651e90953f0966f2d4c3cbf134955bda0313bb/data/build.gradle#L77)
