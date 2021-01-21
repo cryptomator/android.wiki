@@ -10,9 +10,9 @@ If there is the option, use OkHttp for web requests.
 
 # Cloud access
 
-Implement [CloudNode](https://github.com/cryptomator/android/blob/develop/domain/src/main/java/org/cryptomator/domain/CloudNode.java), [CloudFolder](https://github.com/cryptomator/android/blob/develop/domain/src/main/java/org/cryptomator/domain/CloudFolder.java) and [CloudFile](https://github.com/cryptomator/android/blob/develop/domain/src/main/java/org/cryptomator/domain/CloudFile.java). 
+Implement [CloudNode](https://github.com/cryptomator/android/blob/develop/domain/src/main/java/org/cryptomator/domain/CloudNode.java), [CloudFolder](https://github.com/cryptomator/android/blob/develop/domain/src/main/java/org/cryptomator/domain/CloudFolder.java) and [CloudFile](https://github.com/cryptomator/android/blob/develop/domain/src/main/java/org/cryptomator/domain/CloudFile.java) in a new created package in [data/src/main/java/org/cryptomator/data/cloud/](https://github.com/cryptomator/android/tree/develop/data/src/main/java/org/cryptomator/data/cloud).
 
-Implement [InterceptingCloudContentRepository](https://github.com/cryptomator/android/blob/develop/data/src/main/java/org/cryptomator/data/cloud/InterceptingCloudContentRepository.java) which handles the requests against the cloud:
+Implement [InterceptingCloudContentRepository](https://github.com/cryptomator/android/blob/develop/data/src/main/java/org/cryptomator/data/cloud/InterceptingCloudContentRepository.java) in the new created package which handles the requests against the cloud:
 ```java
 ...
 boolean exists(NodeType node);
@@ -22,7 +22,7 @@ DirType move(DirType source, DirType target);
 ...
 ```
 
-Implement [CloudContentRepositoryFactory](https://github.com/cryptomator/android/blob/develop/data/src/main/java/org/cryptomator/data/repository/CloudContentRepositoryFactory.java) which instantiates the implemented `InterceptingCloudContentRepository`.
+Implement [CloudContentRepositoryFactory](https://github.com/cryptomator/android/blob/develop/data/src/main/java/org/cryptomator/data/repository/CloudContentRepositoryFactory.java) in the new created package which instantiates the implemented `InterceptingCloudContentRepository`.
 
 Add the implemented `CloudContentRepositoryFactory` to the injected factories in [CloudContentRepositoryFactories](https://github.com/cryptomator/android/blob/develop/data/src/notFoss/java/org/cryptomator/data/cloud/CloudContentRepositoryFactories.java).
 
@@ -51,7 +51,7 @@ Add this update script to the [DatabaseUpgrades](https://github.com/cryptomator/
 
 # Authentication
 
-Implement [AuthStrategy](https://github.com/cryptomator/android/blob/24651e90953f0966f2d4c3cbf134955bda0313bb/presentation/src/foss/java/org/cryptomator/presentation/presenter/AuthenticateCloudPresenter.kt#L326-L329) for the cloud and add it to the list of [auth strategies](https://github.com/cryptomator/android/blob/24651e90953f0966f2d4c3cbf134955bda0313bb/presentation/src/foss/java/org/cryptomator/presentation/presenter/AuthenticateCloudPresenter.kt#L44).
+Implement [AuthStrategy](https://github.com/cryptomator/android/blob/24651e90953f0966f2d4c3cbf134955bda0313bb/presentation/src/foss/java/org/cryptomator/presentation/presenter/AuthenticateCloudPresenter.kt#L326-L329) for the cloud in the `AuthenticateCloudPresenter` and add it to the list of [auth strategies](https://github.com/cryptomator/android/blob/24651e90953f0966f2d4c3cbf134955bda0313bb/presentation/src/foss/java/org/cryptomator/presentation/presenter/AuthenticateCloudPresenter.kt#L44).
 
 Please make sure to encrypt the password or better the oauth token before storing it in the database using `encrypt(authToken)`.
 
