@@ -10,9 +10,19 @@ If there is the option, use Okhttp for the web requests.
 
 # Cloud access
 
-Implement an [InterceptingCloudContentRepository](https://github.com/cryptomator/android/blob/develop/data/src/main/java/org/cryptomator/data/cloud/InterceptingCloudContentRepository.java) which handles the requests against the cloud like `create(DirType folder)`.
+Implement [CloudNode](https://github.com/cryptomator/android/blob/develop/domain/src/main/java/org/cryptomator/domain/CloudNode.java), [CloudFolder](https://github.com/cryptomator/android/blob/develop/domain/src/main/java/org/cryptomator/domain/CloudFolder.java) and [CloudFile](https://github.com/cryptomator/android/blob/develop/domain/src/main/java/org/cryptomator/domain/CloudFile.java). 
 
-Implement a [CloudContentRepositoryFactory](https://github.com/cryptomator/android/blob/develop/data/src/main/java/org/cryptomator/data/repository/CloudContentRepositoryFactory.java) which instantiates the implemented `InterceptingCloudContentRepository`.
+Implement [InterceptingCloudContentRepository](https://github.com/cryptomator/android/blob/develop/data/src/main/java/org/cryptomator/data/cloud/InterceptingCloudContentRepository.java) which handles the requests against the cloud:
+```java
+...
+boolean exists(NodeType node);
+List<? extends CloudNode> list(DirType folder);
+DirType create(DirType folder);
+DirType move(DirType source, DirType target);
+...
+```
+
+Implement [CloudContentRepositoryFactory](https://github.com/cryptomator/android/blob/develop/data/src/main/java/org/cryptomator/data/repository/CloudContentRepositoryFactory.java) which instantiates the implemented `InterceptingCloudContentRepository`.
 
 Add the implemented `CloudContentRepositoryFactory` to the injected factories in [CloudContentRepositoryFactories](https://github.com/cryptomator/android/blob/develop/data/src/notFoss/java/org/cryptomator/data/cloud/CloudContentRepositoryFactories.java).
 
@@ -22,7 +32,7 @@ Extended the [CloudType](https://github.com/cryptomator/android/blob/develop/dom
 
 Increase the database version in [build.gradle](https://github.com/cryptomator/android/blob/24651e90953f0966f2d4c3cbf134955bda0313bb/data/build.gradle#L77)
 
-Write the update script in `data/src/main/java/org/cryptomator/data/db/` which contains something like this:
+Write the update script in `data/src/main/java/org/cryptomator/data/db/` which should contains something like this:
 
 ```kotlin
 Sql.insertInto("CLOUD_ENTITY") //
@@ -39,7 +49,7 @@ Add this update script to the [DatabaseUpgrades](https://github.com/cryptomator/
 
 # Authentication
 
-Implement a [AuthStrategy](https://github.com/cryptomator/android/blob/24651e90953f0966f2d4c3cbf134955bda0313bb/presentation/src/foss/java/org/cryptomator/presentation/presenter/AuthenticateCloudPresenter.kt#L326-L329) for the cloud like e.g. the [DropboxAuthStrategy](https://github.com/cryptomator/android/blob/24651e90953f0966f2d4c3cbf134955bda0313bb/presentation/src/foss/java/org/cryptomator/presentation/presenter/AuthenticateCloudPresenter.kt#L123-L155) and add it to the list of [auth strategies](https://github.com/cryptomator/android/blob/24651e90953f0966f2d4c3cbf134955bda0313bb/presentation/src/foss/java/org/cryptomator/presentation/presenter/AuthenticateCloudPresenter.kt#L44).
+Implement [AuthStrategy](https://github.com/cryptomator/android/blob/24651e90953f0966f2d4c3cbf134955bda0313bb/presentation/src/foss/java/org/cryptomator/presentation/presenter/AuthenticateCloudPresenter.kt#L326-L329) for the cloud and add it to the list of [auth strategies](https://github.com/cryptomator/android/blob/24651e90953f0966f2d4c3cbf134955bda0313bb/presentation/src/foss/java/org/cryptomator/presentation/presenter/AuthenticateCloudPresenter.kt#L44).
 
 Please make sure to encrypt the password or better the oauth token before storing it in the database using `encrypt(authToken)`.
 
