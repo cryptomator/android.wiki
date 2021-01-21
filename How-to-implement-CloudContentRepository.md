@@ -6,7 +6,7 @@ We're moving step by step our code base from Java to Kotlin. Because of this ple
 
 Dropbox cloud is currently the best template for implementing a new cloud.
 
-If there is the option, use Okhttp for the web requests.
+If there is the option, use OkHttp for web requests.
 
 # Cloud access
 
