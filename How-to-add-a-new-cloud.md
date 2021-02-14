@@ -1,5 +1,3 @@
-### ⚠️ WIP
-
 # General
 
 We're moving step by step our code base from Java to Kotlin. Because of this please write all new code in Kotlin and migrate old code you have to change anyway to Kotlin as well.
