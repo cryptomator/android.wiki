@@ -32,3 +32,4 @@ There are further targets and options like `beta`, see [fastlane/README.md](http
 1. Install Ruby (depends on OS, Ubuntu): `sudo apt install ruby-dev`
 1. Install fastlane (depends on OS, Ubuntu): `gem install fastlane -N`
 1. Install `fdroidserver` using `apt`, `pacman`, ..., see https://f-droid.org/docs/Installing_the_Server_and_Repo_Tools/
+1. Install `docker` using `apt`, `pacman`, ..., see https://docs.docker.com/get-docker/
